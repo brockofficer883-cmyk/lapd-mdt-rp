@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAPD RP MDT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login-page">
+    <h1>LAPD MDT Login</h1>
+    <input type="text" id="badge" placeholder="Badge Number">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="login-error"></p>
+</div>
+
+<div id="dashboard" style="display:none;">
+    <h1>MDT Dashboard</h1>
+    <nav>
+        <button onclick="showModule('arrests')">Arrest Reports</button>
+        <button onclick="showModule('warrants')">Warrants</button>
+        <button onclick="showModule('vehicles')">Vehicles</button>
+        <button onclick="showModule('gangs')">Gangs</button>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div id="module-container">
+
+        <!-- Arrest Reports -->
+        <div id="arrests" class="module" style="display:none;">
+            <h2>Arrest Reports</h2>
+            <button onclick="showForm('arrest')">Add Arrest</button>
+            <input type="text" id="search-arrest" placeholder="Search suspect..." onkeyup="filterTable('arrest')">
+            <table id="arrest-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Suspect</th><th>DOB</th><th>Charges</th><th>Officer</th><th>Date</th><th>Status</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Warrants -->
+        <div id="warrants" class="module" style="display:none;">
+            <h2>Warrants</h2>
+            <button onclick="showForm('warrant')">Add Warrant</button>
+            <input type="text" id="search-warrant" placeholder="Search suspect..." onkeyup="filterTable('warrant')">
+            <table id="warrant-table">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Suspect</th><th>Type</th><th>Issued</th><th>Expires</th><th>Officer</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Vehicles -->
+        <div id="vehicles" class="module" style="display:none;">
+            <h2>Vehicle Database</h2>
+            <button onclick="showForm('vehicle')">Add Vehicle</button>
+            <input type="text" id="search-vehicle" placeholder="Search plate..." onkeyup="filterTable('vehicle')">
+            <table id="vehicle-table">
+                <thead>
+                    <tr>
+                        <th>Plate</th><th>Make/Model</th><th>Owner</th><th>Stolen</th><th>Last Checked</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Gangs -->
+        <div id="gangs" class="module" style="display:none;">
+            <h2>Gang Database</h2>
+            <button onclick="showForm('gang')">Add Gang</button>
+            <input type="text" id="search-gang" placeholder="Search gang..." onkeyup="filterTable('gang')">
+            <table id="gang-table">
+                <thead>
+                    <tr>
+                        <th>Gang Name</th><th>Members</th><th>Last Activity</th><th>Threat</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FORM -->
+<div id="modal" style="display:none;">
+    <div id="modal-content">
+        <span onclick="closeForm()" id="close">&times;</span>
+        <h2 id="form-title">Add Entry</h2>
+        <form id="entry-form">
+            <div id="form-fields"></div>
+            <button type="submit">Save</button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
